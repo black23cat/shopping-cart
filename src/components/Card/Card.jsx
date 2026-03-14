@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import addToCartIcon from '../../image/cart-plus.svg';
-import incrementQty from '../../image/plus-circle.svg';
-import decrementQty from '../../image/minus-circle.svg';
+import addToCartIcon from '../../image/add-to-cart.png';
+import incrementQty from '../../image/plus.png';
+import decrementQty from '../../image/minus.png';
 
 export default function Card({ item }) {
   const [quantity, setQuantity] = useState(1);
