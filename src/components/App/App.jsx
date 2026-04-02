@@ -5,18 +5,28 @@ import { useNavigate } from 'react-router';
 
 export default function App() {
   const [loading, setLoading] = useState(true);
-  const [user, setUser] = useState({});
+  const [userId, setUserId] = useState(null);
   const [loginError, setLoginError] = useState(false);
   const navigate = useNavigate();
 
+  const redirectToShop = () => {
+    navigate('/shop');
+  };
+
   useEffect(() => {
-    const localUser = localStorage.getItem('user');
-    if (!localUser) {
+    const localUserId = JSON.parse(localStorage.getItem('userId'));
+    if (!localUserId) {
+      const userData = {
+        id: 1,
+        username: 'stranger',
+        email: 'stranger@email.com',
+        password: 'stranger123',
+      };
       const createUser = async () => {
         await fetch('https://fakestoreapi.com/users', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(user),
+          body: JSON.stringify(userData),
         })
           .then((response) => {
             if (!response.ok) {
@@ -25,8 +35,8 @@ export default function App() {
             return response.json();
           })
           .then((data) => {
-            localStorage.setItem('user', data);
-            setUser(data);
+            localStorage.setItem('userId', data.id);
+            setUserId(data);
             setLoading(false);
           })
           .catch(() => {
@@ -37,13 +47,9 @@ export default function App() {
       createUser();
       return;
     }
-    setUser(localUser);
+    setUserId(localUserId);
     setLoading(false);
-  }, [user]);
-
-  const redirectToShop = () => {
-    navigate('/shop');
-  };
+  }, [userId]);
 
   return (
     <main>
