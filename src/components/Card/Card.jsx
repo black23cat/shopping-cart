@@ -1,10 +1,12 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import addToCartIcon from '../../image/add-to-cart.png';
 import incrementQty from '../../image/plus.png';
 import decrementQty from '../../image/minus.png';
 
 export default function Card({ item }) {
   const [quantity, setQuantity] = useState(1);
+  const [cartSuccess, setCartSucccess] = useState(false);
+  const [error, setError] = useState(false);
 
   const handleQuantityChange = (e) => {
     const value = Number(e.target.value);
@@ -23,16 +25,61 @@ export default function Card({ item }) {
     setQuantity(quantity - 1);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = (e, item, qty) => {
     e.preventDefault();
-    fetch('example.com', { method: 'POST' });
+    const userId = JSON.parse(localStorage.getItem('userId'));
+    const userCart = JSON.parse(localStorage.getItem('userCart'));
+    if (userId === null) {
+      return setError(true);
+    }
+    if (userCart === null) {
+      localStorage.setItem(
+        'userCart',
+        JSON.stringify({
+          id: crypto.randomUUID(),
+          userId: userId,
+          cartItems: [{ ...item, quantity: qty }],
+        })
+      );
+      setCartSucccess(true);
+      return;
+    }
+    const existedItem = userCart.cartItems.filter(
+      (cartItem) => cartItem.id === item.id
+    );
+    if (existedItem.length === 0) {
+      const updateItem = { ...item, quantity: qty };
+      const updatedCart = { ...userCart.cartItems, updateItem };
+      userCart.cartItems = updatedCart;
+      localStorage.setItem('userCart', JSON.stringify(userCart));
+      setCartSucccess(true);
+      return;
+    }
+    existedItem[0].quantity += qty;
+    const updatedCart = userCart.cartItems.filter((cartItem) =>
+      cartItem.id === existedItem[0].id ? existedItem[0] : cartItem
+    );
+    userCart.cartItems = updatedCart;
+    localStorage.setItem('userCart', JSON.stringify(userCart));
+    setCartSucccess(true);
+    return;
   };
+
+  useEffect(() => {
+    const timeout = setInterval(() => {
+      setError(false);
+      setCartSucccess(false);
+    }, 1000);
+    return () => clearTimeout(timeout);
+  });
   return (
     <div className="card">
+      {cartSuccess && <span>Added to cart</span>}
+      {error && <span>Failed to add item to cart</span>}
       <img src={item.image} alt="Product Preview" />
       <h4>{item.title}</h4>
       <p>{item.description}</p>
-      <form onSubmit={handleSubmit}>
+      <form onSubmit={(e) => handleSubmit(e, item, quantity)}>
         <p>
           <button onClick={handleDecrementQty} disabled={quantity === 1}>
             <img src={decrementQty} alt="Decrement Quantity" />
@@ -44,7 +91,7 @@ export default function Card({ item }) {
             type="number"
             id="quantity"
             value={quantity}
-            min={0}
+            min={1}
             onChange={handleQuantityChange}
           />
         </p>{' '}
