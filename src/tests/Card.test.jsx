@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import Card from '../components/Card/Card';
 import userEvent from '@testing-library/user-event';
@@ -13,12 +13,34 @@ const mockItem = {
   image: 'example.com/image',
 };
 
+let originalLocalStorage;
+
 beforeEach(() => {
   globalThis.fetch = vi.fn(() => {
     return Promise.resolve({
       json: () => Promise.resolve(mockItem),
     });
   });
+  originalLocalStorage = globalThis.localStorage;
+  globalThis.localStorage = {
+    store: {},
+    getItem(key) {
+      return this.store[key] ?? null;
+    },
+    setItem(key, value) {
+      this.store[key] = value;
+    },
+    removeItem(key) {
+      delete this.store[key];
+    },
+    clear() {
+      this.store = {};
+    },
+  };
+});
+
+afterEach(() => {
+  globalThis.localStorage = originalLocalStorage;
 });
 
 describe('Render card component', () => {
@@ -100,10 +122,37 @@ describe('Card button working correctly', () => {
     const user = userEvent.setup();
 
     render(<Card item={mockItem} />);
+    globalThis.localStorage.setItem('userId', 1);
 
     const addToCart = screen.getByAltText('Add to cart');
-
     await user.click(addToCart);
-    expect(fetch).toHaveBeenCalledTimes(1);
+
+    const successCart = await screen.findByText('Added to cart');
+    expect(successCart).toBeInTheDocument();
+  });
+
+  it('Should add item quantity for same product added to cart', async () => {
+    const user = userEvent.setup();
+    render(<Card item={mockItem} />);
+    globalThis.localStorage.setItem('userId', 1);
+
+    const addToCart = screen.getByAltText('Add to cart');
+    await user.click(addToCart);
+    await user.click(addToCart);
+
+    const quantity = JSON.parse(localStorage.getItem('userCart')).cartItems[0]
+      .quantity;
+    expect(quantity).toEqual(2);
+  });
+
+  it("Shouldn't add item to cart when user not logged in", async () => {
+    const user = userEvent.setup();
+    render(<Card item={mockItem} />);
+
+    const addToCart = screen.getByAltText('Add to cart');
+    await user.click(addToCart);
+
+    const failCart = await screen.findByText('Failed to add item to cart');
+    expect(failCart).toBeInTheDocument();
   });
 });
