@@ -2,16 +2,10 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import Card from '../components/Card/Card';
 import userEvent from '@testing-library/user-event';
+import mockItems from '../data/data';
 
 // Setup props
-const mockItem = {
-  id: 0,
-  title: '2in1 Shampoo',
-  price: 20000,
-  description: 'Lorem ipsum dolor sit amet',
-  category: 'Shampoo',
-  image: 'example.com/image',
-};
+const mockItem = mockItems[0];
 
 let originalLocalStorage;
 
@@ -47,10 +41,12 @@ describe('Render card component', () => {
   it('Render product name, image and description.', () => {
     render(<Card item={mockItem} />);
 
-    const productTitle = screen.getByText('2in1 Shampoo');
+    const productTitle = screen.getByText('Test Item 1');
     expect(productTitle).toBeInTheDocument();
 
-    const productDescription = screen.getByText('Lorem ipsum dolor sit amet');
+    const productDescription = screen.getByText(
+      'Lorem ipsum dolor sit amet consectur'
+    );
     expect(productDescription).toBeInTheDocument();
 
     const productImage = screen.getByAltText('Product Preview');
