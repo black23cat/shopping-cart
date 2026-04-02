@@ -2,11 +2,13 @@ import { useEffect, useState } from 'react';
 import Card from '../Card/Card';
 import xIcon from '../../image/x-circle.png';
 import Header from '../Header/Header';
+import { Link } from 'react-router';
 
 export default function ShopPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const [items, setItems] = useState([]);
+  const userId = JSON.parse(localStorage.getItem('userId'));
 
   useEffect(() => {
     const fetchItems = async () => {
@@ -18,6 +20,15 @@ export default function ShopPage() {
     };
     fetchItems();
   }, []);
+
+  if (userId === null) {
+    return (
+      <>
+        <h3>Oops, looks like theres an error while getting user details.</h3>
+        <Link to={'/'}>Go to Index Page</Link>
+      </>
+    );
+  }
 
   return (
     <>
