@@ -5,7 +5,7 @@ import userEvent from '@testing-library/user-event';
 import mockItems from '../data/data';
 
 // Setup props
-const mockItem = mockItems[0];
+const mockItem = { ...mockItems[0], quantity: 5 };
 
 let originalLocalStorage;
 
@@ -67,6 +67,12 @@ describe('Render card component', () => {
 
     const addToCart = screen.getByAltText('Add to cart');
     expect(addToCart).toBeInTheDocument();
+  });
+  it('Render error message if card type is not shop or cart', () => {
+    render(<Card item={mockItem} type="none" />);
+
+    const error = screen.getByText('Unexpected Error has occured');
+    expect(error).toBeInTheDocument();
   });
 });
 
@@ -150,5 +156,14 @@ describe('Card button working correctly', () => {
 
     const failCart = await screen.findByText('Failed to add item to cart');
     expect(failCart).toBeInTheDocument();
+  });
+});
+
+describe('Render different card for cart items', () => {
+  it('Should render delete item instead of add to cart', () => {
+    render(<Card item={mockItem} type="cart" />);
+
+    const deleteItem = screen.getByAltText('Delete from cart');
+    expect(deleteItem).toBeInTheDocument();
   });
 });
