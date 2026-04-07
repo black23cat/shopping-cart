@@ -48,18 +48,18 @@ export default function Card({ item, type = 'shop', handleDelete }) {
     const existedItem = userCart.cartItems.filter(
       (cartItem) => cartItem.id === item.id
     );
-    if (existedItem.length === 0) {
-      const updateItem = { ...item, quantity: qty };
-      const updatedCart = { ...userCart.cartItems, updateItem };
-      userCart.cartItems = updatedCart;
+    if (existedItem.length > 0) {
+      existedItem[0].quantity += qty;
+      const updatedShoppingCart = userCart.cartItems.map((cartItem) =>
+        cartItem.id === existedItem[0].id ? existedItem[0] : cartItem
+      );
+      userCart.cartItems = updatedShoppingCart;
       localStorage.setItem('userCart', JSON.stringify(userCart));
       setCartSucccess(true);
       return;
     }
-    existedItem[0].quantity += qty;
-    const updatedCart = userCart.cartItems.filter((cartItem) =>
-      cartItem.id === existedItem[0].id ? existedItem[0] : cartItem
-    );
+    const updateItem = { ...item, quantity: qty };
+    const updatedCart = [...userCart.cartItems, updateItem];
     userCart.cartItems = updatedCart;
     localStorage.setItem('userCart', JSON.stringify(userCart));
     setCartSucccess(true);
@@ -93,7 +93,11 @@ export default function Card({ item, type = 'shop', handleDelete }) {
         }
       >
         <p>
-          <button onClick={handleDecrementQty} disabled={quantity === 1}>
+          <button
+            type="button"
+            onClick={handleDecrementQty}
+            disabled={quantity === 1}
+          >
             <img src={decrementQty} alt="Decrement Quantity" />
           </button>
         </p>
@@ -108,7 +112,7 @@ export default function Card({ item, type = 'shop', handleDelete }) {
           />
         </p>{' '}
         <p>
-          <button onClick={handleIncrementQty}>
+          <button type="button" onClick={handleIncrementQty}>
             <img src={incrementQty} alt="Increment Quantity" />
           </button>
         </p>
