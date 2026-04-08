@@ -5,7 +5,7 @@ export default function Nav() {
     <nav>
       <Link to={'/'}>Home</Link>
       <Link to={'/shop'}>Shop</Link>
-      <Link to={'/'}>Cart</Link>
+      <Link to={'/cart'}>Cart</Link>
     </nav>
   );
 }
