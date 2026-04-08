@@ -2,10 +2,9 @@ import { useEffect, useState } from 'react';
 import addToCartIcon from '../../image/add-to-cart.png';
 import incrementQty from '../../image/plus.png';
 import decrementQty from '../../image/minus.png';
-import deleteItemIcon from '../../image/delete.png';
 
-export default function Card({ item, type = 'shop', handleDelete }) {
-  const [quantity, setQuantity] = useState(type === 'shop' ? 1 : item.quantity);
+export default function Card({ item }) {
+  const [quantity, setQuantity] = useState(1);
   const [cartSuccess, setCartSucccess] = useState(false);
   const [error, setError] = useState(false);
 
@@ -74,10 +73,6 @@ export default function Card({ item, type = 'shop', handleDelete }) {
     return () => clearTimeout(timeout);
   });
 
-  if (type !== 'shop' && type !== 'cart') {
-    return <h1>Unexpected Error has occured</h1>;
-  }
-
   return (
     <div className="card">
       {cartSuccess && <span>Added to cart</span>}
@@ -85,13 +80,7 @@ export default function Card({ item, type = 'shop', handleDelete }) {
       <img src={item.image} alt="Product Preview" />
       <h4>{item.title}</h4>
       <p>{item.description}</p>
-      <form
-        onSubmit={
-          type === 'shop'
-            ? (e) => handleSubmit(e, item, quantity)
-            : handleDelete
-        }
-      >
+      <form onSubmit={(e) => handleSubmit(e, item, quantity)}>
         <p>
           <button
             type="button"
@@ -117,15 +106,9 @@ export default function Card({ item, type = 'shop', handleDelete }) {
           </button>
         </p>
         <p>
-          {type === 'shop' ? (
-            <button type="submit">
-              <img src={addToCartIcon} alt="Add to cart" />
-            </button>
-          ) : (
-            <button type="submit">
-              <img src={deleteItemIcon} alt="Delete from cart" />
-            </button>
-          )}
+          <button type="submit">
+            <img src={addToCartIcon} alt="Add to cart" />
+          </button>
         </p>
       </form>
     </div>
