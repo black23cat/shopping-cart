@@ -11,12 +11,18 @@ createRoot(document.getElementById('root')).render(
 =======
 import { createBrowserRouter, RouterProvider } from 'react-router';
 import routes from './routes.jsx';
+import './styles/reset.css';
+import './styles/styles.css';
 
 const router = createBrowserRouter(routes);
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <RouterProvider router={router} />
+<<<<<<< HEAD
 >>>>>>> 630fb4f (Initial commit)
   </StrictMode>,
+=======
+  </StrictMode>
+>>>>>>> 490b0fb (style: Add font and styling reset to main page)
 );

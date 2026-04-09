@@ -1,0 +1,36 @@
+@font-face {
+  font-family: 'Bauhaus Regular';
+  font-style: normal;
+  font-weight: normal;
+  src: local('Bauhaus Regular'),
+    url('../assetts/font/bauhaus/BauhausRegular.woff') format('woff');
+}
+
+@font-face {
+  font-family: 'Bauhaus Italic';
+  font-style: normal;
+  font-weight: normal;
+  src: local('Bauhaus Italic'),
+    url('../assetts/font/bauhaus/BauhausItalic.woff') format('woff');
+}
+
+@font-face {
+  font-family: 'Bauhaus Bold';
+  font-style: normal;
+  font-weight: normal;
+  src: local('Bauhaus Bold'),
+    url('../assetts/font/bauhaus/BauhausBold.woff') format('woff');
+}
+
+@font-face {
+  font-family: 'Bauhaus Bold Italic';
+  font-style: normal;
+  font-weight: normal;
+  src: local('Bauhaus Bold Italic'),
+    url('../assetts/font/bauhaus/BauhausBoldItalic.woff') format('woff');
+}
+
+body {
+  font-family: 'Bauhaus Regular';
+  font-size: 1.1rem;
+}
