@@ -1,17 +1,18 @@
 import Nav from '../Nav/Nav';
-import icon from '../../image/shopping-car.png';
 import { Link } from 'react-router';
+import styles from './Header.module.css';
 
 export default function Header() {
   return (
-    <header>
-      <div className="header-icon-wrapper">
-        <Link to={'/'}>
-          <img src={icon} alt="Icon PlaceHolder" />
-          <h1>Odin Shop</h1>
-        </Link>
+    <header className={styles.header}>
+      <div className={styles['header-wrapper']}>
+        <div className={styles['icon-wrapper']}>
+          <Link to={'/'}>
+            <h1>odinshop</h1>
+          </Link>
+        </div>
+        <Nav />
       </div>
-      <Nav />
     </header>
   );
 }

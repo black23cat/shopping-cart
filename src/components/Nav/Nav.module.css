@@ -1,0 +1,12 @@
+.nav {
+  display: flex;
+  gap: 7px;
+}
+.button-link {
+  padding: 8px 3px;
+  border-radius: 3px;
+}
+
+.button-link:hover {
+  background-color: #dbdbdb;
+}

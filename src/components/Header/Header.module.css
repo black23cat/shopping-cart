@@ -1,0 +1,16 @@
+.header {
+  display: flex;
+  -webkit-box-shadow: 0px 0px 2px 0px #313131;
+  box-shadow: 0px 0px 2px 0px #313131;
+}
+
+.header a {
+  color: #00aa5b;
+  text-decoration: none;
+}
+
+.header-wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
