@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import CartItem from '../CartItem/CartItem';
+import Header from '../Header/Header';
 
 export default function ShoppingCart() {
   const [userCart, setUserCart] = useState({});
@@ -12,16 +13,12 @@ export default function ShoppingCart() {
     setUserCart(userCart);
   }, []);
 
-  if (!userCart.cartItems) {
-    return <h3>No items on cart</h3>;
-  }
-
   const deleteItem = (itemId) => {
     const updatedCart = {
       ...userCart,
       cartItems: userCart.cartItems.filter((item) => item.id !== itemId),
     };
-    localStorage.setItem('userCart', updatedCart);
+    localStorage.setItem('userCart', JSON.stringify(updatedCart));
     setUserCart(updatedCart);
   };
 
@@ -57,10 +54,19 @@ export default function ShoppingCart() {
   };
 
   return (
-    <div className="cart-wrapper">
-      {userCart.cartItems.map((item) => {
-        return <CartItem item={item} formControl={formControl} key={item.id} />;
-      })}
-    </div>
+    <>
+      <Header />
+      {!userCart.cartItems || userCart.cartItems.length === 0 ? (
+        <h3>No items on cart</h3>
+      ) : (
+        <div className="cart-wrapper">
+          {userCart.cartItems.map((item) => {
+            return (
+              <CartItem item={item} formControl={formControl} key={item.id} />
+            );
+          })}
+        </div>
+      )}
+    </>
   );
 }
