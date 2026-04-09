@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import Card from '../Card/Card';
 import xIcon from '../../image/x-circle.png';
+import fireIcon from '../../image/fire.png';
+import styles from './FlashSale.module.css';
 
 export default function FlashSale() {
   const [loading, setLoading] = useState(true);
@@ -17,7 +19,7 @@ export default function FlashSale() {
           fetch('https://fakestoreapi.com/products/4'),
         ]);
         const results = await Promise.all(
-          responses.map((response) => response.json()),
+          responses.map((response) => response.json())
         );
         setFlashSaleItems(results);
       } catch {
@@ -30,7 +32,14 @@ export default function FlashSale() {
   }, []);
 
   return (
-    <div className="flash-sale">
+    <div className={styles['flash-sale']}>
+      <h3>
+        <span>
+          <img src={fireIcon} alt="" width={'20px'} />
+        </span>
+        Flash Sale
+      </h3>
+      <div className={styles.splitter}></div>
       {loading && <div className="spinner" data-testid="spinner"></div>}
       {error && !loading && (
         <div className="error" data-testid="error">
