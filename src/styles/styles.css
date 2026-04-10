@@ -31,7 +31,7 @@
 }
 header > div,
 body section {
-  width: clamp(92vw, 80vw, 1000px);
+  width: clamp(300px, 92vw, 1200px);
   margin: auto;
 }
 body {

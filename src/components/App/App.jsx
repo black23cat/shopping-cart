@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import FlashSale from '../FlashSale/FlashSale';
 import Header from '../Header/Header';
 import { useNavigate } from 'react-router';
+import styles from './App.module.css';
 
 export default function App() {
   const [loading, setLoading] = useState(true);
@@ -58,10 +59,12 @@ export default function App() {
         {loading && <span>Fetching User data...</span>}
         {loginError && <span>Failed to get user data</span>}
         <FlashSale />
-        <p>Browse more items</p>
-        <button type="button" onClick={redirectToShop}>
-          Go To Shop Page
-        </button>
+        <div className={styles['main-shop-redirect']}>
+          <p>Browse more items on our store</p>
+          <button type="button" onClick={redirectToShop}>
+            Main Shop Page
+          </button>
+        </div>
       </section>
     </main>
   );
