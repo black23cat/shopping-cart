@@ -1,0 +1,131 @@
+.card {
+  position: relative;
+  width: 250px;
+  margin: auto;
+  border: 1px solid #f3f3f3;
+}
+
+.card span {
+  display: block;
+  background-color: #00aa5b;
+  width: 100%;
+  text-align: center;
+  color: #fff;
+  padding: 3px;
+  position: absolute;
+  bottom: 0;
+}
+
+.card h4 {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.image-wrapper {
+  display: flex;
+  justify-content: center;
+  background-color: #f3f3f3;
+  width: 100%;
+}
+
+.image-wrapper img {
+  width: 180px;
+  height: 180px;
+}
+
+.details {
+  text-align: center;
+}
+
+.details form button {
+  border: none;
+  cursor: pointer;
+}
+.details form button:disabled {
+  opacity: 0.5;
+}
+
+.details form p img {
+  width: 20px;
+}
+
+.details form > p {
+  display: flex;
+  justify-content: center;
+}
+
+.details form > p > p {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #474747;
+}
+
+.details form p button[type='submit'] {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  background-color: #00aa5b;
+  padding: 5px;
+}
+
+.quantity-control {
+  position: relative;
+  margin: 0.5rem 0;
+}
+
+.quantity-control p:nth-child(2) input {
+  width: 100%;
+  text-align: center;
+  border-radius: 15px;
+  border: 1px solid #414141;
+  color: #414141;
+}
+
+.quantity-control p:nth-child(1),
+.quantity-control p:nth-child(3) {
+  position: absolute;
+}
+.quantity-control p:nth-child(1) {
+  top: 5px;
+  left: 5px;
+}
+.quantity-control p:nth-child(3) {
+  top: 5px;
+  right: 5px;
+}
+
+.quantity-control p:nth-child(1) button,
+.quantity-control p:nth-child(3) button {
+  background-color: #fff;
+  border-radius: 50%;
+}
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.clip-star {
+  color: #414141;
+  margin-bottom: 0.5rem;
+  --percent: calc(var(--rating) / 5 * 100%);
+  display: inline-block;
+  font-size: var(--star-size);
+  font-family: Times;
+  line-height: 1;
+}
+
+.clip-star::before {
+  content: '★★★★★';
+  letter-spacing: 3px;
+
+  background: linear-gradient(
+    90deg,
+    var(--star-background) var(--percent),
+    var(--star-color) var(--percent)
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}

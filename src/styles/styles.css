@@ -2,7 +2,8 @@
   font-family: 'Bauhaus Regular';
   font-style: normal;
   font-weight: normal;
-  src: local('Bauhaus Regular'),
+  src:
+    local('Bauhaus Regular'),
     url('../assetts/font/bauhaus/BauhausRegular.woff') format('woff');
 }
 
@@ -10,7 +11,8 @@
   font-family: 'Bauhaus Italic';
   font-style: normal;
   font-weight: normal;
-  src: local('Bauhaus Italic'),
+  src:
+    local('Bauhaus Italic'),
     url('../assetts/font/bauhaus/BauhausItalic.woff') format('woff');
 }
 
@@ -18,7 +20,8 @@
   font-family: 'Bauhaus Bold';
   font-style: normal;
   font-weight: normal;
-  src: local('Bauhaus Bold'),
+  src:
+    local('Bauhaus Bold'),
     url('../assetts/font/bauhaus/BauhausBold.woff') format('woff');
 }
 
@@ -26,9 +29,17 @@
   font-family: 'Bauhaus Bold Italic';
   font-style: normal;
   font-weight: normal;
-  src: local('Bauhaus Bold Italic'),
+  src:
+    local('Bauhaus Bold Italic'),
     url('../assetts/font/bauhaus/BauhausBoldItalic.woff') format('woff');
 }
+
+:root {
+  --star-size: 20px;
+  --star-color: rgb(255, 239, 175);
+  --star-background: #fc0;
+}
+
 header > div,
 body section {
   width: clamp(300px, 92vw, 1200px);

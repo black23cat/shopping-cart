@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import addToCartIcon from '../../image/add-to-cart.png';
 import incrementQty from '../../image/plus.png';
 import decrementQty from '../../image/minus.png';
+import styles from './Card.module.css';
 
 export default function Card({ item }) {
   const [quantity, setQuantity] = useState(1);
@@ -39,18 +40,18 @@ export default function Card({ item }) {
           id: crypto.randomUUID(),
           userId: userId,
           cartItems: [{ ...item, quantity: qty }],
-        })
+        }),
       );
       setCartSucccess(true);
       return;
     }
     const existedItem = userCart.cartItems.filter(
-      (cartItem) => cartItem.id === item.id
+      (cartItem) => cartItem.id === item.id,
     );
     if (existedItem.length > 0) {
       existedItem[0].quantity += qty;
       const updatedShoppingCart = userCart.cartItems.map((cartItem) =>
-        cartItem.id === existedItem[0].id ? existedItem[0] : cartItem
+        cartItem.id === existedItem[0].id ? existedItem[0] : cartItem,
       );
       userCart.cartItems = updatedShoppingCart;
       localStorage.setItem('userCart', JSON.stringify(userCart));
@@ -74,43 +75,58 @@ export default function Card({ item }) {
   });
 
   return (
-    <div className="card">
+    <div className={styles.card}>
       {cartSuccess && <span>Added to cart</span>}
       {error && <span>Failed to add item to cart</span>}
-      <img src={item.image} alt="Product Preview" />
-      <h4>{item.title}</h4>
-      <p>{item.description}</p>
-      <form onSubmit={(e) => handleSubmit(e, item, quantity)}>
-        <p>
-          <button
-            type="button"
-            onClick={handleDecrementQty}
-            disabled={quantity === 1}
-          >
-            <img src={decrementQty} alt="Decrement Quantity" />
-          </button>
-        </p>
-        <p>
-          <label htmlFor="quantity">Qty : </label>
-          <input
-            type="number"
-            id="quantity"
-            value={quantity}
-            min={1}
-            onChange={handleQuantityChange}
-          />
-        </p>{' '}
-        <p>
-          <button type="button" onClick={handleIncrementQty}>
-            <img src={incrementQty} alt="Increment Quantity" />
-          </button>
-        </p>
-        <p>
-          <button type="submit">
-            <img src={addToCartIcon} alt="Add to cart" />
-          </button>
-        </p>
-      </form>
+      <div className={styles['image-wrapper']}>
+        <img src={item.image} alt="Product Preview" />
+      </div>
+      <div className={styles.details}>
+        <h4>{item.title}</h4>
+        <form onSubmit={(e) => handleSubmit(e, item, quantity)}>
+          <div className={styles['quantity-control']}>
+            <p>
+              <button
+                type="button"
+                onClick={handleDecrementQty}
+                disabled={quantity === 1}
+              >
+                <img src={decrementQty} alt="Decrement Quantity" />
+              </button>
+            </p>
+            <p>
+              <input
+                type="number"
+                id="quantity"
+                value={quantity}
+                min={1}
+                onChange={handleQuantityChange}
+                onWheel={(e) => e.target.blur()}
+              />
+            </p>{' '}
+            <p>
+              <button type="button" onClick={handleIncrementQty}>
+                <img src={incrementQty} alt="Increment Quantity" />
+              </button>
+            </p>
+          </div>
+          <p>
+            {' '}
+            <div
+              style={{ '--rating': item.rating.rate }}
+              className={styles['clip-star']}
+            ></div>
+            <p>
+              <em>{`${item.rating.rate} (${item.rating.count})`}</em>
+            </p>
+          </p>
+          <p>
+            <button type="submit">
+              <img src={addToCartIcon} alt="Add to cart" />
+            </button>
+          </p>
+        </form>
+      </div>
     </div>
   );
 }
