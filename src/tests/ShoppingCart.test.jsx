@@ -3,6 +3,7 @@ import { render, screen } from '@testing-library/react';
 import ShoppingCart from '../components/ShoppingCart/ShoppingCart';
 import mockItems from '../data/data';
 import userEvent from '@testing-library/user-event';
+import { MemoryRouter } from 'react-router';
 
 const items = mockItems.map((item) => {
   return { ...item, quantity: 5 };
@@ -40,7 +41,11 @@ afterEach(() => {
 
 describe('Render Shopping Cart page', () => {
   it('Render empty cart', () => {
-    render(<ShoppingCart />);
+    render(
+      <MemoryRouter>
+        <ShoppingCart />
+      </MemoryRouter>,
+    );
     const cartItems = screen.getByText('No items on cart');
 
     expect(cartItems).toBeInTheDocument();
@@ -49,7 +54,11 @@ describe('Render Shopping Cart page', () => {
   it('Render correct ammount of cart items', async () => {
     localStorage.setItem('userId', userCart.id);
     localStorage.setItem('userCart', JSON.stringify(userCart));
-    render(<ShoppingCart />);
+    render(
+      <MemoryRouter>
+        <ShoppingCart />
+      </MemoryRouter>,
+    );
     const cartItems = screen.getAllByTestId('cart-item');
 
     expect(cartItems.length).toEqual(4);
@@ -61,8 +70,11 @@ describe('Card button working correctly', () => {
     const user = userEvent.setup();
     localStorage.setItem('userId', userCart.id);
     localStorage.setItem('userCart', JSON.stringify(userCart));
-    render(<ShoppingCart />);
-
+    render(
+      <MemoryRouter>
+        <ShoppingCart />
+      </MemoryRouter>,
+    );
     const deleteItems = screen.getAllByAltText('Delete from cart');
     await user.click(deleteItems[0]);
 
@@ -78,7 +90,11 @@ describe('Card button working correctly', () => {
 
     localStorage.setItem('userId', userCart.id);
     localStorage.setItem('userCart', JSON.stringify(cart));
-    render(<ShoppingCart />);
+    render(
+      <MemoryRouter>
+        <ShoppingCart />
+      </MemoryRouter>,
+    );
 
     const decrementBtn = screen.getAllByAltText('Decrement Quantity');
     const incrementBtn = screen.getAllByAltText('Increment Quantity');
