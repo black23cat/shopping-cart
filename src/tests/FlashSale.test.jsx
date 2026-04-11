@@ -40,8 +40,8 @@ describe('Fetch items data ', () => {
     render(<FlashSale />);
 
     await waitFor(() => {
-      const loadingSpinner = screen.getByTestId('spinner');
-      expect(loadingSpinner).toBeInTheDocument();
+      const loadingSpinner = screen.getAllByTestId('spinner');
+      expect(loadingSpinner[0]).toBeInTheDocument();
     });
   });
 
