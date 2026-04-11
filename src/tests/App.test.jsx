@@ -54,7 +54,7 @@ describe('Render Homepage', () => {
     render(
       <MemoryRouter>
         <App />
-      </MemoryRouter>,
+      </MemoryRouter>
     );
     await waitFor(() => {
       const flashSale = screen.getByTestId('flashSale');
@@ -66,12 +66,12 @@ describe('Render Homepage', () => {
     render(
       <MemoryRouter>
         <App />
-      </MemoryRouter>,
+      </MemoryRouter>
     );
     await waitFor(() => {
       const text = screen.getByText('Browse more items', { exact: false });
       expect(text).toBeInTheDocument();
-      const redirectButton = screen.getByText('Go To Shop Page', {
+      const redirectButton = screen.getByText('Shop Page', {
         exact: false,
       });
       expect(redirectButton).toBeInTheDocument();
@@ -84,12 +84,12 @@ describe('Fetch user data', () => {
     render(
       <MemoryRouter>
         <App />
-      </MemoryRouter>,
+      </MemoryRouter>
     );
     const loading = screen.getByText('Fetching User data...');
     expect(loading).toBeInTheDocument();
     await waitForElementToBeRemoved(() =>
-      screen.getByText('Fetching User data...'),
+      screen.getByText('Fetching User data...')
     );
   });
 
@@ -97,7 +97,7 @@ describe('Fetch user data', () => {
     render(
       <MemoryRouter>
         <App />
-      </MemoryRouter>,
+      </MemoryRouter>
     );
     await waitFor(() => {
       expect(fetch).toHaveBeenCalledTimes(1);
@@ -113,7 +113,7 @@ describe('Fetch user data', () => {
     render(
       <MemoryRouter>
         <App />
-      </MemoryRouter>,
+      </MemoryRouter>
     );
     const loginError = await screen.findByText('Failed to get user data');
     expect(loginError).toBeInTheDocument();
