@@ -40,18 +40,69 @@ export default function FlashSale() {
         Flash Sale
       </h3>
       <div className={styles.splitter}></div>
-      {loading && <div className="spinner" data-testid="spinner"></div>}
+      {loading && (
+        <div className={styles['items-wrapper']}>
+          {' '}
+          <div className={styles.spinner} data-testid="spinner">
+            <div>
+              <div className={styles.animate}></div>
+            </div>{' '}
+            <div>
+              <div className={styles.animate}></div>
+            </div>{' '}
+            <div>
+              <div className={styles.animate}></div>
+            </div>
+          </div>{' '}
+          <div className={styles.spinner} data-testid="spinner">
+            <div>
+              <div className={styles.animate}></div>
+            </div>{' '}
+            <div>
+              <div className={styles.animate}></div>
+            </div>{' '}
+            <div>
+              <div className={styles.animate}></div>
+            </div>
+          </div>{' '}
+          <div className={styles.spinner} data-testid="spinner">
+            <div>
+              <div className={styles.animate}></div>
+            </div>{' '}
+            <div>
+              <div className={styles.animate}></div>
+            </div>{' '}
+            <div>
+              <div className={styles.animate}></div>
+            </div>
+          </div>{' '}
+          <div className={styles.spinner} data-testid="spinner">
+            <div>
+              <div className={styles.animate}></div>
+            </div>{' '}
+            <div>
+              <div className={styles.animate}></div>
+            </div>{' '}
+            <div>
+              <div className={styles.animate}></div>
+            </div>
+          </div>{' '}
+        </div>
+      )}
       {error && !loading && (
         <div className="error" data-testid="error">
           <img src={xIcon} alt="" />
           <p>Oopss looks like there's a problem getting data from server</p>
         </div>
       )}
-      {!error &&
-        !loading &&
-        flashSaleItems.map((item) => {
-          return <Card key={item.id} item={item} />;
-        })}
+      {!error && !loading && (
+        <div className={styles['items-wrapper']}>
+          {' '}
+          {flashSaleItems.map((item) => {
+            return <Card key={item.id} item={item} />;
+          })}{' '}
+        </div>
+      )}
     </div>
   );
 }
