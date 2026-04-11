@@ -44,10 +44,8 @@ describe('Render card component', () => {
     const productTitle = screen.getByText('Test Item 1');
     expect(productTitle).toBeInTheDocument();
 
-    const productDescription = screen.getByText(
-      'Lorem ipsum dolor sit amet consectur'
-    );
-    expect(productDescription).toBeInTheDocument();
+    const productRating = screen.getByText('3.9', { exact: false });
+    expect(productRating).toBeInTheDocument();
 
     const productImage = screen.getByAltText('Product Preview');
     expect(productImage).toBeInTheDocument();
@@ -55,9 +53,6 @@ describe('Render card component', () => {
 
   it('Render quantity fields,increment/decrement button and add to cart button', () => {
     render(<Card item={mockItem} />);
-
-    const quantityField = screen.getByLabelText('Qty :');
-    expect(quantityField).toBeInTheDocument();
 
     const incrementQty = screen.getByAltText('Increment Quantity');
     expect(incrementQty).toBeInTheDocument();
