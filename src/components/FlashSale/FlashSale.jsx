@@ -47,20 +47,17 @@ export default function FlashSale() {
           <p>Oopss looks like there's a problem getting data from server</p>
         </div>
       )}
-      {loading ? (
-        <div className={styles['items-wrapper']}>
+      <div className={styles['items-wrapper']}>
+        {loading ? (
           <CardLoading count={4} />
-        </div>
-      ) : !error && !loading ? (
-        <div className={styles['items-wrapper']}>
-          {' '}
-          {flashSaleItems.map((item) => {
+        ) : !error && !loading ? (
+          flashSaleItems.map((item) => {
             return <Card key={item.id} item={item} />;
-          })}{' '}
-        </div>
-      ) : (
-        ''
-      )}
+          })
+        ) : (
+          ''
+        )}{' '}
+      </div>
     </div>
   );
 }
