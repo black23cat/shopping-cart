@@ -1,7 +1,7 @@
 .card {
   position: relative;
   width: 250px;
-  margin: auto;
+  margin: 0 auto;
   border: 1px solid #f3f3f3;
 }
 
@@ -16,8 +16,12 @@
   bottom: 0;
 }
 
-.card h4 {
-  font-weight: 600;
+.card p {
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 500;
   margin-bottom: 0.5rem;
 }
 

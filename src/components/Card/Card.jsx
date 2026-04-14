@@ -82,7 +82,7 @@ export default function Card({ item }) {
         <img src={item.image} alt="Product Preview" />
       </div>
       <div className={styles.details}>
-        <h4>{item.title}</h4>
+        <p>{item.title}</p>
         <form onSubmit={(e) => handleSubmit(e, item, quantity)}>
           <div className={styles['quantity-control']}>
             <p>
